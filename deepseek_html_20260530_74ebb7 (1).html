@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+  <meta name="description" content="BeDot Salon - Luxury Beauty & Grooming Experience in Lahore & Islamabad. Premium hair, makeup & beauty services.">
+  <title>BeDot Salon | Luxury Beauty & Grooming</title>
+
+  <!-- Premium Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&family=Montserrat:wght@200;300;400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            'display': ['"Cormorant Garamond"', 'serif'],
+            'body': ['Montserrat', 'sans-serif'],
+            'script': ['"Great Vibes"', 'cursive'],
+          },
+          colors: {
+            'gold': {
+              300: '#f0d78c',
+              400: '#e8c547',
+              500: '#d4af37',
+              600: '#b8942e',
+              700: '#9a7b25',
+            },
+            'matte': {
+              900: '#0a0a0a',
+              800: '#111111',
+              700: '#1a1a1a',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    :root {
+      --gold: #d4af37;
+      --gold-light: #f0d78c;
+      --matte-black: #0a0a0a;
+    }
+
+    * {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: #050505;
+      font-family: 'Montserrat', sans-serif;
+      color: #e5e5e5;
+      overflow-x: hidden;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #0a0a0a; }
+    ::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #d4af37, #b8942e); border-radius: 10px; }
+
+    /* Glassmorphism */
+    .glass {
+      background: rgba(20, 20, 20, 0.55);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(212, 175, 55, 0.12);
+    }
+
+    .glass-light {
+      background: rgba(30, 30, 30, 0.4);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(212, 175, 55, 0.2);
+    }
+
+    /* Gold Glow */
+    .gold-glow {
+      box-shadow: 0 0 30px rgba(212, 175, 55, 0.15), 0 0 60px rgba(212, 175, 55, 0.05);
+    }
+
+    .gold-glow-hover:hover {
+      box-shadow: 0 0 40px rgba(212, 175, 55, 0.3), 0 0 80px rgba(212, 175, 55, 0.1);
+    }
+
+    .gold-text-shadow {
+      text-shadow: 0 0 30px rgba(212, 175, 55, 0.3);
+    }
+
+    /* Cinematic Overlay */
+    .cinematic-overlay {
+      background: linear-gradient(
+        180deg,
+        rgba(5, 5, 5, 0.3) 0%,
+        rgba(5, 5, 5, 0.6) 50%,
+        rgba(5, 5, 5, 0.95) 100%
+      );
+    }
+
+    .cinematic-overlay-hero {
+      background: linear-gradient(
+        135deg,
+        rgba(0, 0, 0, 0.85) 0%,
+        rgba(10, 10, 10, 0.5) 50%,
+        rgba(0, 0, 0, 0.7) 100%
+      );
+    }
+
+    /* Animations */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-12px); }
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 20px rgba(212, 175, 55, 0.2); }
+      50% { box-shadow: 0 0 40px rgba(212, 175, 55, 0.4); }
+    }
+
+    @keyframes shimmer {
+      0% { background-position: -200% center; }
+      100% { background-position: 200% center; }
+    }
+
+    @keyframes borderGlow {
+      0%, 100% { border-color: rgba(212, 175, 55, 0.3); }
+      50% { border-color: rgba(212, 175, 55, 0.8); }
+    }
+
+    .animate-fadeInUp {
+      animation: fadeInUp 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+    }
+
+    .animate-float {
+      animation: floatSlow 5s ease-in-out infinite;
+    }
+
+    .animate-pulse-glow {
+      animation: pulseGlow 3s ease-in-out infinite;
+    }
+
+    .animate-shimmer {
+      background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.1), transparent);
+      background-size: 200% 100%;
+      animation: shimmer 3s ease-in-out infinite;
+    }
+
+    .animate-border-glow {
+      animation: borderGlow 2.5s ease-in-out infinite;
+    }
+
+    /* Reveal on scroll */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Parallax */
+    .parallax {
+      background-attachment: fixed;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-size: cover;
+    }
+
+    /* Floating WhatsApp */
+    .floating-wa {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 100;
+      background: #25D366;
+      color: white;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 30px rgba(37, 211, 102, 0.4);
+      transition: all 0.3s ease;
+      animation: floatSlow 4s ease-in-out infinite;
+    }
+
+    .floating-wa:hover {
+      transform: scale(1.1);
+      box-shadow: 0 12px 40px rgba(37, 211, 102, 0.6);
+    }
+
+    /* Mobile sticky CTA */
+    .mobile-cta {
+      display: none;
+    }
+
+    @media (max-width: 768px) {
+      .mobile-cta {
+        display: flex;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 99;
+        background: rgba(10, 10, 10, 0.95);
+        backdrop-filter: blur(20px);
+        border-top: 1px solid rgba(212, 175, 55, 0.3);
+        padding: 10px 16px;
+        gap: 10px;
+      }
+      .floating-wa {
+        bottom: 80px;
+      }
+    }
+
+    /* Before/After slider */
+    .before-after-container {
+      position: relative;
+      overflow: hidden;
+      cursor: col-resize;
+    }
+
+    .before-after-slider {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      width: 4px;
+      height: 100%;
+      background: #d4af37;
+      z-index: 10;
+      transform: translateX(-50%);
+    }
+
+    /* Masonry */
+    .masonry {
+      column-count: 3;
+      column-gap: 1rem;
+    }
+
+    @media (max-width: 768px) {
+      .masonry { column-count: 2; }
+    }
+
+    @media (max-width: 480px) {
+      .masonry { column-count: 1; }
+    }
+
+    .masonry-item {
+      break-inside: avoid;
+      margin-bottom: 1rem;
+      border-radius: 1rem;
+      overflow: hidden;
+    }
+
+    /* Navbar blur transition */
+    .navbar-transparent {
+      background: transparent;
+      transition: all 0.4s ease;
+    }
+
+    .navbar-scrolled {
+      background: rgba(10, 10, 10, 0.85);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+    }
+  </style>
+</head>
+<body class="bg-[#050505]">
+
+  <!-- Loading Screen -->
+  <div id="loader" class="fixed inset-0 z-[200] bg-[#050505] flex items-center justify-center transition-opacity duration-700">
+    <div class="text-center">
+      <div class="w-16 h-16 border-2 border-gold-500 border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
+      <p class="font-display text-2xl text-gold-500 tracking-widest">BEDOT</p>
+    </div>
+  </div>
+
+  <!-- Sticky Navbar -->
+  <nav id="navbar" class="fixed w-full top-0 z-50 navbar-transparent transition-all duration-500">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 md:h-20">
+        <!-- Logo -->
+        <a href="#home" class="flex items-center gap-2">
+          <span class="font-display text-2xl md:text-3xl font-bold text-gold-500 tracking-widest gold-text-shadow">BEDOT</span>
+        </a>
+
+        <!-- Desktop Menu -->
+        <div class="hidden lg:flex items-center space-x-8 text-xs uppercase tracking-[0.2em] font-body font-medium text-gray-300">
+          <a href="#home" class="hover:text-gold-500 transition-colors duration-300">Home</a>
+          <a href="#about" class="hover:text-gold-500 transition-colors duration-300">About</a>
+          <a href="#services" class="hover:text-gold-500 transition-colors duration-300">Services</a>
+          <a href="#gallery" class="hover:text-gold-500 transition-colors duration-300">Gallery</a>
+          <a href="#pricing" class="hover:text-gold-500 transition-colors duration-300">Pricing</a>
+          <a href="#testimonials" class="hover:text-gold-500 transition-colors duration-300">Reviews</a>
+          <a href="#contact" class="hover:text-gold-500 transition-colors duration-300">Contact</a>
+          <button onclick="openBookingModal()" class="px-6 py-2.5 border border-gold-500 text-gold-500 rounded-full hover:bg-gold-500 hover:text-black transition-all duration-300 text-xs tracking-widest font-semibold">
+            BOOK NOW
+          </button>
+        </div>
+
+        <!-- Mobile Menu Toggle -->
+        <button id="mobileMenuBtn" class="lg:hidden text-gold-500" onclick="toggleMobileMenu()">
+          <i data-lucide="menu" class="w-7 h-7"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="hidden lg:hidden glass border-t border-gold-500/20">
+      <div class="px-4 py-4 space-y-3">
+        <a href="#home" class="block text-sm uppercase tracking-widest text-gray-300 hover:text-gold-500 py-2" onclick="toggleMobileMenu()">Home</a>
+        <a href="#about" class="block text-sm uppercase tracking-widest text-gray-300 hover:text-gold-500 py-2" onclick="toggleMobileMenu()">About</a>
+        <a href="#services" class="block text-sm uppercase tracking-widest text-gray-300 hover:text-gold-500 py-2" onclick="toggleMobileMenu()">Services</a>
+        <a href="#gallery" class="block text-sm uppercase tracking-widest text-gray-300 hover:text-gold-500 py-2" onclick="toggleMobileMenu()">Gallery</a>
+        <a href="#pricing" class="block text-sm uppercase tracking-widest text-gray-300 hover:text-gold-500 py-2" onclick="toggleMobileMenu()">Pricing</a>
+        <a href="#testimonials" class="block text-sm uppercase tracking-widest text-gray-300 hover:text-gold-500 py-2" onclick="toggleMobileMenu()">Reviews</a>
+        <a href="#contact" class="block text-sm uppercase tracking-widest text-gray-300 hover:text-gold-500 py-2" onclick="toggleMobileMenu()">Contact</a>
+        <button onclick="openBookingModal(); toggleMobileMenu();" class="w-full px-6 py-3 bg-gold-500 text-black rounded-full font-semibold text-sm tracking-widest">BOOK NOW</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="home" class="relative w-full h-screen flex items-center justify-center overflow-hidden">
+    <!-- Background Image -->
+    <img
+      src="https://images.pexels.com/photos/3998420/pexels-photo-3998420.jpeg?auto=compress&cs=tinysrgb&w=1920&h=1080&dpr=2"
+      alt="Luxury Salon"
+      class="absolute inset-0 w-full h-full object-cover scale-110"
+      onerror="this.onerror=null; this.src='https://placehold.co/1920x1080/0a0a0a/d4af37?text=BeDot+Salon';"
+    >
+    <!-- Cinematic Overlay -->
+    <div class="absolute inset-0 cinematic-overlay-hero"></div>
+
+    <!-- Content -->
+    <div class="relative z-10 max-w-5xl mx-auto text-center px-4 pt-20">
+      <p class="font-script text-3xl md:text-5xl text-gold-400 mb-4 animate-fadeInUp" style="animation-delay: 0.2s;">Welcome to</p>
+      <h1 class="font-display text-5xl md:text-7xl lg:text-8xl font-bold text-white mb-6 leading-tight animate-fadeInUp gold-text-shadow" style="animation-delay: 0.4s;">
+        Luxury Beauty &<br>Grooming Experience
+      </h1>
+      <p class="text-base md:text-xl text-gray-300 mb-10 max-w-2xl mx-auto font-body font-light tracking-wide animate-fadeInUp" style="animation-delay: 0.6s;">
+        Premium Hair, Makeup & Beauty Services in Lahore & Islamabad
+      </p>
+      <div class="flex flex-wrap gap-4 justify-center animate-fadeInUp" style="animation-delay: 0.8s;">
+        <button onclick="openBookingModal()" class="px-8 py-4 bg-gold-500 text-black font-semibold rounded-full hover:bg-gold-400 transition-all duration-300 text-sm tracking-widest uppercase gold-glow-hover">
+          Book Appointment
+        </button>
+        <a href="#services" class="px-8 py-4 border border-white/30 text-white rounded-full hover:border-gold-500 hover:text-gold-500 transition-all duration-300 text-sm tracking-widest uppercase">
+          Explore Services
+        </a>
+      </div>
+    </div>
+
+    <!-- Scroll Indicator -->
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 animate-float">
+      <div class="w-6 h-10 border-2 border-gold-500/50 rounded-full flex items-start justify-center p-1.5">
+        <div class="w-1.5 h-3 bg-gold-500 rounded-full animate-bounce"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="max-w-7xl mx-auto px-4 py-24 md:py-32">
+    <div class="grid md:grid-cols-2 gap-16 items-center">
+      <div class="reveal">
+        <p class="font-script text-3xl text-gold-400 mb-3">Our Story</p>
+        <h2 class="font-display text-4xl md:text-5xl font-bold text-white mb-8">Crafting Beauty Excellence</h2>
+        <p class="text-gray-400 leading-relaxed mb-6 font-body font-light">
+          At BeDot Salon, we believe beauty is an art form. Our team of internationally trained experts brings
+          world-class techniques to Lahore and Islamabad, creating transformative experiences in a setting of
+          unparalleled luxury.
+        </p>
+        <p class="text-gray-500 leading-relaxed mb-8 font-body font-light">
+          From precision haircuts to cinematic bridal makeovers, every service is executed with meticulous
+          attention to detail, premium products, and a commitment to exceeding your expectations.
+        </p>
+
+        <!-- Counters -->
+        <div class="grid grid-cols-3 gap-6 text-center">
+          <div>
+            <span class="block text-3xl md:text-4xl font-display font-bold text-gold-500" id="counter1">0</span>
+            <span class="text-xs text-gray-500 uppercase tracking-widest">Happy Clients</span>
+          </div>
+          <div>
+            <span class="block text-3xl md:text-4xl font-display font-bold text-gold-500" id="counter2">0</span>
+            <span class="text-xs text-gray-500 uppercase tracking-widest">Experts</span>
+          </div>
+          <div>
+            <span class="block text-3xl md:text-4xl font-display font-bold text-gold-500" id="counter3">0</span>
+            <span class="text-xs text-gray-500 uppercase tracking-widest">Years</span>
+          </div>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="relative">
+          <img
+            src="https://images.pexels.com/photos/3993310/pexels-photo-3993310.jpeg?auto=compress&cs=tinysrgb&w=800"
+            alt="Beauty Expert"
+            class="rounded-2xl w-full h-[500px] object-cover shadow-2xl"
+            onerror="this.onerror=null; this.src='https://placehold.co/800x1000/1a1a1a/d4af37?text=BeDot+Expert';"
+          >
+          <div class="absolute -bottom-6 -left-6 glass-light p-6 rounded-2xl gold-glow">
+            <p class="font-display text-3xl font-bold text-gold-500">10+</p>
+            <p class="text-xs text-gray-400 uppercase tracking-widest">Years of Excellence</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section id="services" class="max-w-7xl mx-auto px-4 py-24">
+    <div class="text-center mb-16 reveal">
+      <p class="font-script text-3xl text-gold-400 mb-3">What We Offer</p>
+      <h2 class="font-display text-4xl md:text-5xl font-bold text-white">Premium Services</h2>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Service Cards -->
+      <div class="glass p-8 rounded-2xl hover:border-gold-500/50 transition-all duration-500 group cursor-pointer reveal gold-glow-hover">
+        <i data-lucide="scissors" class="w-10 h-10 text-gold-500 mb-5 group-hover:scale-110 transition-transform"></i>
+        <h3 class="text-xl font-display font-semibold text-white mb-3">Haircut & Styling</h3>
+        <p class="text-gray-500 text-sm mb-4 font-body font-light">Precision cuts tailored to your unique style and face shape.</p>
+        <p class="text-gold-500 font-semibold">From Rs 2,000</p>
+        <button onclick="openBookingModal()" class="mt-4 text-xs uppercase tracking-widest text-gold-500 border border-gold-500/30 px-4 py-2 rounded-full hover:bg-gold-500 hover:text-black transition-all">Book Now</button>
+      </div>
+
+      <div class="glass p-8 rounded-2xl hover:border-gold-500/50 transition-all duration-500 group cursor-pointer reveal gold-glow-hover">
+        <i data-lucide="palette" class="w-10 h-10 text-gold-500 mb-5 group-hover:scale-110 transition-transform"></i>
+        <h3 class="text-xl font-display font-semibold text-white mb-3">Hair Coloring</h3>
+        <p class="text-gray-500 text-sm mb-4 font-body font-light">Vibrant, natural-looking color with premium products.</p>
+        <p class="text-gold-500 font-semibold">From Rs 7,000</p>
+        <button onclick="openBookingModal()" class="mt-4 text-xs uppercase tracking-widest text-gold-500 border border-gold-500/30 px-4 py-2 rounded-full hover:bg-gold-500 hover:text-black transition-all">Book Now</button>
+      </div>
+
+      <div class="glass p-8 rounded-2xl hover:border-gold-500/50 transition-all duration-500 group cursor-pointer reveal gold-glow-hover animate-border-glow">
+        <i data-lucide="sparkles" class="w-10 h-10 text-gold-500 mb-5 group-hover:scale-110 transition-transform"></i>
+        <h3 class="text-xl font-display font-semibold text-white mb-3">Keratin Treatment</h3>
+        <p class="text-gray-500 text-sm mb-4 font-body font-light">Silky, smooth, frizz-free hair that lasts for months.</p>
+        <p class="text-gold-500 font-semibold">From Rs 15,000</p>
+        <button onclick="openBookingModal()" class="mt-4 text-xs uppercase tracking-widest text-gold-500 border border-gold-500/30 px-4 py-2 rounded-full hover:bg-gold-500 hover:text-black transition-all">Book Now</button>
+      </div>
+
+      <div class="glass p-8 rounded-2xl hover:border-gold-500/50 transition-all duration-500 group cursor-pointer reveal gold-glow-hover">
+        <i data-lucide="heart" class="w-10 h-10 text-gold-500 mb-5 group-hover:scale-110 transition-transform"></i>
+        <h3 class="text-xl font-display font-semibold text-white mb-3">Facial & Skin Care</h3>
+        <p class="text-gray-500 text-sm mb-4 font-body font-light">Rejuvenating treatments for radiant, glowing skin.</p>
+        <p class="text-gold-500 font-semibold">From Rs 3,500</p>
+        <button onclick="openBookingModal()" class="mt-4 text-xs uppercase tracking-widest text-gold-500 border border-gold-500/30 px-4 py-2 rounded-full hover:bg-gold-500 hover:text-black transition-all">Book Now</button>
+      </div>
+
+      <div class="glass p-8 rounded-2xl hover:border-gold-500/50 transition-all duration-500 group cursor-pointer reveal gold-glow-hover">
+        <i data-lucide="brush" class="w-10 h-10 text-gold-500 mb-5 group-hover:scale-110 transition-transform"></i>
+        <h3 class="text-xl font-display font-semibold text-white mb-3">Bridal Makeup</h3>
+        <p class="text-gray-500 text-sm mb-4 font-body font-light">Cinematic bridal transformations for your special day.</p>
+        <p class="text-gold-500 font-semibold">Custom Pricing</p>
+        <button onclick="openBookingModal()" class="mt-4 text-xs uppercase tracking-widest text-gold-500 border border-gold-500/30 px-4 py-2 rounded-full hover:bg-gold-500 hover:text-black transition-all">Book Now</button>
+      </div>
+
+      <div class="glass p-8 rounded-2xl hover:border-gold-500/50 transition-all duration-500 group cursor-pointer reveal gold-glow-hover">
+        <i data-lucide="droplets" class="w-10 h-10 text-gold-500 mb-5 group-hover:scale-110 transition-transform"></i>
+        <h3 class="text-xl font-display font-semibold text-white mb-3">Hair Spa</h3>
+        <p class="text-gray-500 text-sm mb-4 font-body font-light">Deep nourishment and relaxation for your hair.</p>
+        <p class="text-gold-500 font-semibold">From Rs 4,500</p>
+        <button onclick="openBookingModal()" class="mt-4 text-xs uppercase tracking-widest text-gold-500 border border-gold-500/30 px-4 py-2 rounded-full hover:bg-gold-500 hover:text-black transition-all">Book Now</button>
+      </div>
+
+      <div class="glass p-8 rounded-2xl hover:border-gold-500/50 transition-all duration-500 group cursor-pointer reveal gold-glow-hover">
+        <i data-lucide="hand" class="w-10 h-10 text-gold-500 mb-5 group-hover:scale-110 transition-transform"></i>
+        <h3 class="text-xl font-display font-semibold text-white mb-3">Nail Services</h3>
+        <p class="text-gray-500 text-sm mb-4 font-body font-light">Elegant manicures and pedicures with premium care.</p>
+        <p class="text-gold-500 font-semibold">From Rs 2,500</p>
+        <button onclick="openBookingModal()" class="mt-4 text-xs uppercase tracking-widest text-gold-500 border border-gold-500/30 px-4 py-2 rounded-full hover:bg-gold-500 hover:text-black transition-all">Book Now</button>
+      </div>
+
+      <div class="glass p-8 rounded-2xl hover:border-gold-500/50 transition-all duration-500 group cursor-pointer reveal gold-glow-hover">
+        <i data-lucide="star" class="w-10 h-10 text-gold-500 mb-5 group-hover:scale-110 transition-transform"></i>
+        <h3 class="text-xl font-display font-semibold text-white mb-3">Makeup Services</h3>
+        <p class="text-gray-500 text-sm mb-4 font-body font-light">Professional makeup for every occasion.</p>
+        <p class="text-gold-500 font-semibold">From Rs 5,000</p>
+        <button onclick="openBookingModal()" class="mt-4 text-xs uppercase tracking-widest text-gold-500 border border-gold-500/30 px-4 py-2 rounded-full hover:bg-gold-500 hover:text-black transition-all">Book Now</button>
+      </div>
+
+      <div class="glass p-8 rounded-2xl hover:border-gold-500/50 transition-all duration-500 group cursor-pointer reveal gold-glow-hover">
+        <i data-lucide="crown" class="w-10 h-10 text-gold-500 mb-5 group-hover:scale-110 transition-transform"></i>
+        <h3 class="text-xl font-display font-semibold text-white mb-3">Groom Packages</h3>
+        <p class="text-gray-500 text-sm mb-4 font-body font-light">All-inclusive luxury grooming experiences.</p>
+        <p class="text-gold-500 font-semibold">From Rs 10,000</p>
+        <button onclick="openBookingModal()" class="mt-4 text-xs uppercase tracking-widest text-gold-500 border border-gold-500/30 px-4 py-2 rounded-full hover:bg-gold-500 hover:text-black transition-all">Book Now</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Before & After Section -->
+  <section class="max-w-7xl mx-auto px-4 py-24">
+    <div class="text-center mb-16 reveal">
+      <p class="font-script text-3xl text-gold-400 mb-3">Transformations</p>
+      <h2 class="font-display text-4xl md:text-5xl font-bold text-white">Before & After</h2>
+    </div>
+    <div class="grid md:grid-cols-2 gap-8 reveal">
+      <div class="glass p-6 rounded-2xl text-center">
+        <p class="text-sm uppercase tracking-widest text-gray-500 mb-4">Bridal Transformation</p>
+        <div class="relative rounded-xl overflow-hidden">
+          <img src="https://images.pexels.com/photos/457701/pexels-photo-457701.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Before After" class="w-full h-80 object-cover" onerror="this.onerror=null; this.src='https://placehold.co/600x400/1a1a1a/d4af37?text=Transformation';">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end justify-center pb-4">
+            <span class="text-gold-500 font-semibold text-lg">✨ Stunning Results</span>
+          </div>
+        </div>
+      </div>
+      <div class="glass p-6 rounded-2xl text-center">
+        <p class="text-sm uppercase tracking-widest text-gray-500 mb-4">Hair Transformation</p>
+        <div class="relative rounded-xl overflow-hidden">
+          <img src="https://images.pexels.com/photos/3998420/pexels-photo-3998420.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Hair Transformation" class="w-full h-80 object-cover" onerror="this.onerror=null; this.src='https://placehold.co/600x400/1a1a1a/d4af37?text=Hair+Transform';">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end justify-center pb-4">
+            <span class="text-gold-500 font-semibold text-lg">✨ Gorgeous Hair</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery Section -->
+  <section id="gallery" class="max-w-7xl mx-auto px-4 py-24">
+    <div class="text-center mb-16 reveal">
+      <p class="font-script text-3xl text-gold-400 mb-3">Our Work</p>
+      <h2 class="font-display text-4xl md:text-5xl font-bold text-white">Luxury Gallery</h2>
+    </div>
+    <div class="masonry reveal">
+      <div class="masonry-item"><img src="https://images.pexels.com/photos/3998420/pexels-photo-3998420.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Gallery" class="w-full hover:scale-105 transition duration-500" onerror="this.onerror=null; this.src='https://placehold.co/400x500/1a1a1a/d4af37?text=BeDot';"></div>
+      <div class="masonry-item"><img src="https://images.pexels.com/photos/1813272/pexels-photo-1813272.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Gallery" class="w-full hover:scale-105 transition duration-500" onerror="this.onerror=null; this.src='https://placehold.co/400x300/1a1a1a/d4af37?text=BeDot';"></div>
+      <div class="masonry-item"><img src="https://images.pexels.com/photos/457701/pexels-photo-457701.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Gallery" class="w-full hover:scale-105 transition duration-500" onerror="this.onerror=null; this.src='https://placehold.co/400x600/1a1a1a/d4af37?text=BeDot';"></div>
+      <div class="masonry-item"><img src="https://images.pexels.com/photos/3993310/pexels-photo-3993310.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Gallery" class="w-full hover:scale-105 transition duration-500" onerror="this.onerror=null; this.src='https://placehold.co/400x400/1a1a1a/d4af37?text=BeDot';"></div>
+      <div class="masonry-item"><img src="https://images.pexels.com/photos/3738347/pexels-photo-3738347.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Gallery" class="w-full hover:scale-105 transition duration-500" onerror="this.onerror=null; this.src='https://placehold.co/400x350/1a1a1a/d4af37?text=BeDot';"></div>
+      <div class="masonry-item"><img src="https://images.pexels.com/photos/8467970/pexels-photo-8467970.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Gallery" class="w-full hover:scale-105 transition duration-500" onerror="this.onerror=null; this.src='https://placehold.co/400x450/1a1a1a/d4af37?text=BeDot';"></div>
+    </div>
+  </section>
+
+  <!-- Pricing Section -->
+  <section id="pricing" class="max-w-7xl mx-auto px-4 py-24">
+    <div class="text-center mb-16 reveal">
+      <p class="font-script text-3xl text-gold-400 mb-3">Pricing</p>
+      <h2 class="font-display text-4xl md:text-5xl font-bold text-white">Luxury Packages</h2>
+    </div>
+    <div class="grid md:grid-cols-3 gap-8">
+      <div class="glass p-8 rounded-2xl text-center reveal hover:border-gold-500/50 transition-all">
+        <p class="text-xs uppercase tracking-widest text-gray-500 mb-2">Essential</p>
+        <p class="font-display text-4xl font-bold text-gold-500 mb-6">Rs 2,000</p>
+        <div class="space-y-3 text-gray-400 text-sm mb-8">
+          <p>Haircut & Styling</p>
+          <p>Beard Trim</p>
+          <p>Basic Facial</p>
+        </div>
+        <button onclick="openBookingModal()" class="w-full py-3 border border-gold-500/50 text-gold-500 rounded-full hover:bg-gold-500 hover:text-black transition-all text-sm tracking-widest">Book Now</button>
+      </div>
+      <div class="glass p-8 rounded-2xl text-center reveal border-2 border-gold-500 gold-glow animate-pulse-glow relative">
+        <span class="absolute -top-3 left-1/2 -translate-x-1/2 bg-gold-500 text-black text-xs px-4 py-1 rounded-full tracking-widest">POPULAR</span>
+        <p class="text-xs uppercase tracking-widest text-gray-500 mb-2 mt-2">Premium</p>
+        <p class="font-display text-4xl font-bold text-gold-500 mb-6">Rs 4,500</p>
+        <div class="space-y-3 text-gray-400 text-sm mb-8">
+          <p>Premium Styling</p>
+          <p>Hair Spa</p>
+          <p>Facial & Skin Care</p>
+          <p>Beard Grooming</p>
+        </div>
+        <button onclick="openBookingModal()" class="w-full py-3 bg-gold-500 text-black rounded-full hover:bg-gold-400 transition-all text-sm tracking-widest font-semibold">Book Now</button>
+      </div>
+      <div class="glass p-8 rounded-2xl text-center reveal hover:border-gold-500/50 transition-all">
+        <p class="text-xs uppercase tracking-widest text-gray-500 mb-2">Luxury</p>
+        <p class="font-display text-4xl font-bold text-gold-500 mb-6">Rs 15,000+</p>
+        <div class="space-y-3 text-gray-400 text-sm mb-8">
+          <p>Keratin Treatment</p>
+          <p>Hair Coloring</p>
+          <p>Full Grooming Package</p>
+        </div>
+        <button onclick="openBookingModal()" class="w-full py-3 border border-gold-500/50 text-gold-500 rounded-full hover:bg-gold-500 hover:text-black transition-all text-sm tracking-widest">Book Now</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials Section -->
+  <section id="testimonials" class="max-w-7xl mx-auto px-4 py-24">
+    <div class="text-center mb-16 reveal">
+      <p class="font-script text-3xl text-gold-400 mb-3">Client Love</p>
+      <h2 class="font-display text-4xl md:text-5xl font-bold text-white">What They Say</h2>
+    </div>
+    <div class="grid md:grid-cols-3 gap-8">
+      <div class="glass p-8 rounded-2xl text-center reveal hover:border-gold-500/30 transition-all">
+        <div class="text-gold-500 text-2xl mb-4">★★★★★</div>
+        <p class="text-gray-300 italic mb-6 font-body font-light">"Absolutely the best salon experience. The attention to detail is unmatched. My hair has never looked this good."</p>
+        <p class="text-gold-500 font-semibold">— Ayesha K.</p>
+        <p class="text-xs text-gray-600">Lahore</p>
+      </div>
+      <div class="glass p-8 rounded-2xl text-center reveal hover:border-gold-500/30 transition-all">
+        <div class="text-gold-500 text-2xl mb-4">★★★★★</div>
+        <p class="text-gray-300 italic mb-6 font-body font-light">"Luxury ambience and highly professional staff. Their bridal makeup service is absolutely world-class."</p>
+        <p class="text-gold-500 font-semibold">— Fatima R.</p>
+        <p class="text-xs text-gray-600">Islamabad</p>
+      </div>
+      <div class="glass p-8 rounded-2xl text-center reveal hover:border-gold-500/30 transition-all">
+        <div class="text-gold-500 text-2xl mb-4">★★★★★</div>
+        <p class="text-gray-300 italic mb-6 font-body font-light">"My bridal makeover was stunning. Every guest complimented my look. Thank you BeDot for making my day perfect!"</p>
+        <p class="text-gold-500 font-semibold">— Zara M.</p>
+        <p class="text-xs text-gray-600">Lahore</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Social Media Showcase -->
+  <section class="max-w-7xl mx-auto px-4 py-24">
+    <div class="text-center mb-16 reveal">
+      <p class="font-script text-3xl text-gold-400 mb-3">Follow Us</p>
+      <h2 class="font-display text-4xl md:text-5xl font-bold text-white">Social Media</h2>
+    </div>
+    <div class="grid grid-cols-3 gap-6 reveal">
+      <a href="https://www.instagram.com/be.dot.salon/?hl=en" target="_blank" class="glass p-6 rounded-2xl text-center hover:border-pink-500/50 transition-all group cursor-pointer">
+        <i data-lucide="instagram" class="w-10 h-10 text-pink-400 mx-auto mb-3 group-hover:scale-110 transition-transform"></i>
+        <p class="text-sm tracking-widest text-gray-400">Instagram</p>
+        <p class="text-xs text-gray-600">@be.dot.salon</p>
+      </a>
+      <a href="https://www.facebook.com/BeDotSignatureBeautySalon/" target="_blank" class="glass p-6 rounded-2xl text-center hover:border-blue-500/50 transition-all group cursor-pointer">
+        <i data-lucide="facebook" class="w-10 h-10 text-blue-400 mx-auto mb-3 group-hover:scale-110 transition-transform"></i>
+        <p class="text-sm tracking-widest text-gray-400">Facebook</p>
+        <p class="text-xs text-gray-600">BeDot Salon</p>
+      </a>
+      <a href="https://www.tiktok.com/@bedotsalon?_t=8pBpuKcbpjc&_r=1" target="_blank" class="glass p-6 rounded-2xl text-center hover:border-gray-400/50 transition-all group cursor-pointer">
+        <i data-lucide="music" class="w-10 h-10 text-gray-300 mx-auto mb-3 group-hover:scale-110 transition-transform"></i>
+        <p class="text-sm tracking-widest text-gray-400">TikTok</p>
+        <p class="text-xs text-gray-600">@bedotsalon</p>
+      </a>
+    </div>
+  </section>
+
+  <!-- Booking CTA -->
+  <section class="relative py-32 my-10 overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-r from-black/95 via-black/80 to-black/95 z-0"></div>
+    <div class="absolute inset-0 animate-shimmer z-10"></div>
+    <div class="relative z-20 text-center max-w-3xl mx-auto px-4">
+      <p class="font-script text-3xl text-gold-400 mb-4">Ready to Transform?</p>
+      <h2 class="font-display text-4xl md:text-6xl font-bold text-white mb-6 gold-text-shadow">Book Your Beauty Transformation Today</h2>
+      <p class="text-gray-400 mb-10 font-body font-light">Experience the finest in luxury beauty and grooming at BeDot Salon.</p>
+      <div class="flex flex-wrap justify-center gap-4">
+        <button onclick="openBookingModal()" class="px-8 py-4 bg-gold-500 text-black font-semibold rounded-full hover:bg-gold-400 transition-all text-sm tracking-widest gold-glow-hover">Book Appointment</button>
+        <a href="https://wa.me/923211885256" target="_blank" class="px-8 py-4 border border-green-400 text-green-400 rounded-full hover:bg-green-400/10 transition-all text-sm tracking-widest flex items-center gap-2">
+          <i data-lucide="message-circle" class="w-5 h-5"></i> WhatsApp
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section class="max-w-4xl mx-auto px-4 py-24">
+    <div class="text-center mb-16 reveal">
+      <p class="font-script text-3xl text-gold-400 mb-3">FAQ</p>
+      <h2 class="font-display text-4xl md:text-5xl font-bold text-white">Frequently Asked</h2>
+    </div>
+    <div class="space-y-4 reveal">
+      <details class="glass p-6 rounded-2xl cursor-pointer group">
+        <summary class="flex justify-between items-center text-white font-semibold tracking-wide">Do I need an appointment? <i data-lucide="chevron-down" class="w-5 h-5 text-gold-500 group-open:rotate-180 transition-transform"></i></summary>
+        <p class="text-gray-400 mt-4 font-body font-light">We recommend booking in advance, especially for bridal and premium services. Walk-ins are welcome based on availability.</p>
+      </details>
+      <details class="glass p-6 rounded-2xl cursor-pointer group">
+        <summary class="flex justify-between items-center text-white font-semibold tracking-wide">What are your opening hours? <i data-lucide="chevron-down" class="w-5 h-5 text-gold-500 group-open:rotate-180 transition-transform"></i></summary>
+        <p class="text-gray-400 mt-4 font-body font-light">We are open Monday to Saturday from 11:00 AM to 9:00 PM. Sunday by appointment only.</p>
+      </details>
+      <details class="glass p-6 rounded-2xl cursor-pointer group">
+        <summary class="flex justify-between items-center text-white font-semibold tracking-wide">Do you offer bridal packages? <i data-lucide="chevron-down" class="w-5 h-5 text-gold-500 group-open:rotate-180 transition-transform"></i></summary>
+        <p class="text-gray-400 mt-4 font-body font-light">Yes! We offer exclusive bridal packages including makeup, hair styling, and pre-bridal skincare treatments.</p>
+      </details>
+      <details class="glass p-6 rounded-2xl cursor-pointer group">
+        <summary class="flex justify-between items-center text-white font-semibold tracking-wide">Which beauty products do you use? <i data-lucide="chevron-down" class="w-5 h-5 text-gold-500 group-open:rotate-180 transition-transform"></i></summary>
+        <p class="text-gray-400 mt-4 font-body font-light">We use only premium international brands including L'Oréal Professionnel, Kerastase, and other luxury product lines.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="max-w-7xl mx-auto px-4 py-24">
+    <div class="text-center mb-16 reveal">
+      <p class="font-script text-3xl text-gold-400 mb-3">Get In Touch</p>
+      <h2 class="font-display text-4xl md:text-5xl font-bold text-white">Contact Us</h2>
+    </div>
+    <div class="grid md:grid-cols-2 gap-12 reveal">
+      <div class="space-y-6">
+        <div class="glass p-6 rounded-2xl">
+          <h3 class="font-display text-2xl text-gold-500 mb-4">Lahore Branch</h3>
+          <p class="flex items-center gap-2 text-gray-400"><i data-lucide="phone" class="w-5 h-5 text-gold-500"></i> 0321-1885256</p>
+        </div>
+        <div class="glass p-6 rounded-2xl">
+          <h3 class="font-display text-2xl text-gold-500 mb-4">Islamabad Branch</h3>
+          <p class="flex items-center gap-2 text-gray-400"><i data-lucide="phone" class="w-5 h-5 text-gold-500"></i> 0300-1885256</p>
+        </div>
+        <div class="glass p-6 rounded-2xl">
+          <p class="flex items-center gap-2 text-gray-400"><i data-lucide="mail" class="w-5 h-5 text-gold-500"></i> bedotsalon@gmail.com</p>
+        </div>
+        <div class="glass p-6 rounded-2xl h-48 overflow-hidden">
+          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3400.552225036987!2d74.3289983151412!3d31.52014698136673!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39190483e5c5a6a3%3A0x9c8b7b8b8b8b8b8b!2sLahore%2C%20Pakistan!5e0!3m2!1sen!2s!4v1690000000000" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" class="rounded-xl"></iframe>
+        </div>
+      </div>
+      <div class="glass p-8 rounded-2xl">
+        <form class="space-y-5">
+          <input type="text" placeholder="Your Name" class="w-full bg-transparent border border-gray-700 p-4 rounded-xl text-white placeholder-gray-500 focus:border-gold-500 focus:outline-none transition">
+          <input type="email" placeholder="Email Address" class="w-full bg-transparent border border-gray-700 p-4 rounded-xl text-white placeholder-gray-500 focus:border-gold-500 focus:outline-none transition">
+          <input type="tel" placeholder="Phone Number" class="w-full bg-transparent border border-gray-700 p-4 rounded-xl text-white placeholder-gray-500 focus:border-gold-500 focus:outline-none transition">
+          <textarea rows="4" placeholder="Your Message" class="w-full bg-transparent border border-gray-700 p-4 rounded-xl text-white placeholder-gray-500 focus:border-gold-500 focus:outline-none transition"></textarea>
+          <button class="w-full py-4 bg-gold-500 text-black font-semibold rounded-xl hover:bg-gold-400 transition tracking-widest text-sm">SEND MESSAGE</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-gold-500/10 py-16">
+    <div class="max-w-7xl mx-auto px-4 text-center">
+      <p class="font-display text-3xl font-bold text-gold-500 tracking-widest mb-6">BEDOT</p>
+      <div class="flex justify-center space-x-6 mb-8">
+        <a href="https://www.instagram.com/be.dot.salon/?hl=en" target="_blank" class="text-gray-500 hover:text-gold-500 transition"><i data-lucide="instagram" class="w-5 h-5"></i></a>
+        <a href="https://www.facebook.com/BeDotSignatureBeautySalon/" target="_blank" class="text-gray-500 hover:text-gold-500 transition"><i data-lucide="facebook" class="w-5 h-5"></i></a>
+        <a href="https://www.tiktok.com/@bedotsalon?_t=8pBpuKcbpjc&_r=1" target="_blank" class="text-gray-500 hover:text-gold-500 transition"><i data-lucide="music" class="w-5 h-5"></i></a>
+      </div>
+      <div class="flex flex-wrap justify-center gap-6 text-xs uppercase tracking-widest text-gray-600 mb-8">
+        <a href="#home" class="hover:text-gold-500 transition">Home</a>
+        <a href="#about" class="hover:text-gold-500 transition">About</a>
+        <a href="#services" class="hover:text-gold-500 transition">Services</a>
+        <a href="#gallery" class="hover:text-gold-500 transition">Gallery</a>
+        <a href="#contact" class="hover:text-gold-500 transition">Contact</a>
+      </div>
+      <p class="text-xs text-gray-700">© 2025 BeDot Salon. All rights reserved. Crafted with luxury.</p>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp -->
+  <a href="https://wa.me/923211885256" target="_blank" class="floating-wa" title="Chat on WhatsApp">
+    <i data-lucide="message-circle" class="w-6 h-6"></i>
+  </a>
+
+  <!-- Mobile Sticky CTA -->
+  <div class="mobile-cta">
+    <button onclick="openBookingModal()" class="flex-1 py-3 bg-gold-500 text-black font-semibold rounded-full text-sm tracking-widest">BOOK NOW</button>
+    <a href="https://wa.me/923211885256" target="_blank" class="flex-1 py-3 border border-green-400 text-green-400 rounded-full text-sm tracking-widest text-center">WHATSAPP</a>
+  </div>
+
+  <!-- Scroll to Top -->
+  <button onclick="window.scrollTo({top:0,behavior:'smooth'})" id="scrollTopBtn" class="fixed bottom-24 right-6 w-12 h-12 bg-gold-500 text-black rounded-full flex items-center justify-center shadow-xl z-50 hover:bg-gold-400 transition" style="display:none;">
+    <i data-lucide="chevron-up" class="w-6 h-6"></i>
+  </button>
+
+  <!-- Booking Modal -->
+  <div id="bookingModal" class="fixed inset-0 bg-black/90 backdrop-blur-md hidden items-center justify-center z-[150] flex">
+    <div class="glass p-8 md:p-10 rounded-3xl max-w-lg w-full mx-4 relative gold-glow">
+      <button onclick="closeBookingModal()" class="absolute top-4 right-4 text-gray-400 hover:text-gold-500 transition"><i data-lucide="x" class="w-7 h-7"></i></button>
+      <p class="font-script text-2xl text-gold-400 mb-2">Book Now</p>
+      <h3 class="font-display text-3xl font-bold text-white mb-6">Your Appointment</h3>
+      <form class="space-y-4">
+        <input type="text" placeholder="Full Name" class="w-full bg-black/50 border border-gray-700 p-4 rounded-xl text-white placeholder-gray-500 focus:border-gold-500 focus:outline-none">
+        <input type="tel" placeholder="Phone Number" class="w-full bg-black/50 border border-gray-700 p-4 rounded-xl text-white placeholder-gray-500 focus:border-gold-500 focus:outline-none">
+        <select class="w-full bg-black/50 border border-gray-700 p-4 rounded-xl text-gray-300 focus:border-gold-500 focus:outline-none">
+          <option>Select Branch</option>
+          <option>Lahore</option>
+          <option>Islamabad</option>
+        </select>
+        <select class="w-full bg-black/50 border border-gray-700 p-4 rounded-xl text-gray-300 focus:border-gold-500 focus:outline-none">
+          <option>Select Service</option>
+          <option>Haircut & Styling</option>
+          <option>Hair Coloring</option>
+          <option>Keratin Treatment</option>
+          <option>Bridal Makeup</option>
+          <option>Facial & Skin Care</option>
+          <option>Hair Spa</option>
+          <option>Groom Package</option>
+        </select>
+        <button type="submit" class="w-full py-4 bg-gold-500 text-black font-semibold rounded-xl hover:bg-gold-400 transition tracking-widest">CONFIRM BOOKING</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // Initialize Lucide Icons
+    lucide.createIcons();
+
+    // Loader
+    window.addEventListener('load', function() {
+      setTimeout(function() {
+        document.getElementById('loader').style.opacity = '0';
+        setTimeout(function() {
+          document.getElementById('loader').style.display = 'none';
+        }, 700);
+      }, 800);
+    });
+
+    // Navbar scroll effect
+    window.addEventListener('scroll', function() {
+      const navbar = document.getElementById('navbar');
+      if (window.scrollY > 50) {
+        navbar.classList.add('navbar-scrolled');
+        navbar.classList.remove('navbar-transparent');
+      } else {
+        navbar.classList.remove('navbar-scrolled');
+        navbar.classList.add('navbar-transparent');
+      }
+
+      // Scroll to top button
+      const scrollBtn = document.getElementById('scrollTopBtn');
+      scrollBtn.style.display = window.scrollY > 600 ? 'flex' : 'none';
+    });
+
+    // Mobile Menu
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobileMenu');
+      menu.classList.toggle('hidden');
+    }
+
+    // Booking Modal
+    function openBookingModal() {
+      document.getElementById('bookingModal').classList.remove('hidden');
+      document.getElementById('bookingModal').classList.add('flex');
+    }
+    function closeBookingModal() {
+      document.getElementById('bookingModal').classList.add('hidden');
+      document.getElementById('bookingModal').classList.remove('flex');
+    }
+    window.onclick = function(event) {
+      if (event.target === document.getElementById('bookingModal')) closeBookingModal();
+    };
+
+    // Scroll Reveal
+    function revealOnScroll() {
+      const reveals = document.querySelectorAll('.reveal');
+      reveals.forEach(function(el) {
+        const windowHeight = window.innerHeight;
+        const elementTop = el.getBoundingClientRect().top;
+        const elementVisible = 100;
+        if (elementTop < windowHeight - elementVisible) {
+          el.classList.add('visible');
+        }
+      });
+    }
+    window.addEventListener('scroll', revealOnScroll);
+    revealOnScroll(); // Initial check
+
+    // Animated Counters
+    function animateCounters() {
+      const counters = [
+        { id: 'counter1', target: 5000, suffix: '+' },
+        { id: 'counter2', target: 25, suffix: '+' },
+        { id: 'counter3', target: 10, suffix: '+' }
+      ];
+
+      counters.forEach(function(counter) {
+        const el = document.getElementById(counter.id);
+        if (!el) return;
+        const target = counter.target;
+        const suffix = counter.suffix;
+        let current = 0;
+        const increment = target / 80;
+        const timer = setInterval(function() {
+          current += increment;
+          if (current >= target) {
+            el.textContent = target + suffix;
+            clearInterval(timer);
+          } else {
+            el.textContent = Math.floor(current) + suffix;
+          }
+        }, 20);
+      });
+    }
+
+    // Trigger counter animation when about section is visible
+    const aboutSection = document.getElementById('about');
+    let countersAnimated = false;
+    window.addEventListener('scroll', function() {
+      if (!countersAnimated && aboutSection) {
+        const rect = aboutSection.getBoundingClientRect();
+        if (rect.top < window.innerHeight - 200) {
+          animateCounters();
+          countersAnimated = true;
+        }
+      }
+    });
+    // Also check on load
+    setTimeout(function() {
+      if (!countersAnimated && aboutSection) {
+        const rect = aboutSection.getBoundingClientRect();
+        if (rect.top < window.innerHeight - 200) {
+          animateCounters();
+          countersAnimated = true;
+        }
+      }
+    }, 1500);
+  </script>
+</body>
+</html>
